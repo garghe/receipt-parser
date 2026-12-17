@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="224" fill="#eef2f8"/>
+
+  <path d="M232,216 a34,34 0 0 1 34,-34 L572,182 a34,34 0 0 1 34,34 L606,790 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 l-23.375,30 l-23.375,-30 Z" fill="#ffffff"
+        stroke="#17355f" stroke-width="18" stroke-linejoin="round"/>
+
+  <rect x="282" y="262" width="176" height="28" rx="14.0" fill="#17355f"/>
+  <rect x="282" y="312" width="110" height="14" rx="7.0" fill="#2f6fdb" opacity="0.35"/>
+  <rect x="282" y="392" width="196" height="20" rx="10.0" fill="#2f6fdb" opacity="0.35"/><rect x="282" y="444" width="136" height="20" rx="10.0" fill="#2f6fdb" opacity="0.35"/><rect x="282" y="496" width="168" height="20" rx="10.0" fill="#2f6fdb" opacity="0.35"/>
+  <rect x="282" y="566" width="272" height="6" rx="3" fill="#2f6fdb" opacity="0.3"/>
+  <rect x="282" y="598" width="96" height="32" rx="16.0" fill="#17355f"/>
+  <rect x="434" y="598" width="120" height="32" rx="16.0" fill="#17355f"/>
+
+  <!-- the same lines, come out as clean structured values -->
+  <rect x="658" y="330" width="190" height="42" rx="12" fill="#2f6fdb" opacity="0.9"/><rect x="658" y="420" width="150" height="42" rx="12" fill="#2f6fdb" opacity="0.55"/><rect x="658" y="510" width="210" height="42" rx="12" fill="#2f6fdb" opacity="0.9"/><rect x="658" y="600" width="120" height="42" rx="12" fill="#2f6fdb" opacity="0.55"/>
+</svg>
