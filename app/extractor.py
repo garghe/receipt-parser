@@ -113,6 +113,10 @@ class ExtractionError(RuntimeError):
     """Something went wrong reaching or reading the model."""
 
 
+class ModelUnreachable(ExtractionError):
+    """LM Studio could not be reached at all - retrying differently will not help."""
+
+
 def list_models(base_url: str, api_key: str, timeout: float = 10.0) -> list[str]:
     """Ask LM Studio which models it is serving, so the user can pick the right id."""
     try:
@@ -123,7 +127,7 @@ def list_models(base_url: str, api_key: str, timeout: float = 10.0) -> list[str]
         )
         response.raise_for_status()
     except httpx.HTTPError as exc:
-        raise ExtractionError(_connection_hint(base_url, exc)) from exc
+        raise ModelUnreachable(_connection_hint(base_url, exc)) from exc
     payload = response.json()
     return [entry.get("id", "") for entry in payload.get("data", []) if entry.get("id")]
 
@@ -162,6 +166,8 @@ def extract(
         }
         try:
             return _post(base_url, api_key, schema_body, timeout), "json_schema"
+        except ModelUnreachable:
+            raise  # The server is not there; a second shape of request will not help.
         except ExtractionError as exc:
             # A model that cannot be constrained (Gemma often can't) answers 400.
             # Plain prompting still works, so try that before giving up.
@@ -182,7 +188,7 @@ def _post(base_url: str, api_key: str, body: dict[str, Any], timeout: float) -> 
             timeout=timeout,
         )
     except httpx.HTTPError as exc:
-        raise ExtractionError(_connection_hint(base_url, exc)) from exc
+        raise ModelUnreachable(_connection_hint(base_url, exc)) from exc
 
     if response.status_code >= 400:
         raise ExtractionError(

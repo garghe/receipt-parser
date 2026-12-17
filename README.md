@@ -4,6 +4,10 @@ Photograph a receipt, have a local vision model read it, keep the data and the
 photo in one SQLite file. Nothing leaves your machine — the model runs in
 LM Studio on localhost.
 
+Usable two ways: a web interface for uploading and correcting receipts, and a
+set of command-line scripts so an agent can read a folder of photos without a
+browser. `SKILL.md` packages it as an Agent Skill.
+
 ![Receipt detail view](docs/detail.png)
 
 ## Requirements
@@ -84,6 +88,39 @@ the Developer tab and press Start Server, with a vision model loaded.
 **The model answers but nothing gets extracted** — open *What the model
 returned* on the detail page to see the raw reply. A text-only model will say
 it cannot see an image; check `/models` and pick a vision one.
+
+## Command line
+
+```bash
+python3 scripts/check_setup.py                       # is LM Studio ready?
+python3 scripts/extract_receipt.py photo.jpg         # read one
+python3 scripts/extract_receipt.py ~/receipts/       # read a folder
+python3 scripts/export_receipts.py --format csv      # read back what's stored
+```
+
+`extract_receipt.py` takes `--json` for machine-readable output, `--dry-run` to
+extract without saving, and `--force` to re-read photos already in the
+database (it skips duplicates by default, so re-running over a folder is
+safe). `export_receipts.py` filters with `--since`, `--until`, `--merchant`,
+`--category` and `--unread`, and writes `table`, `csv` or `json`.
+
+Every script exits non-zero on failure, so they compose in a shell.
+
+## Packaging as a skill
+
+`SKILL.md` at the repository root describes the skill: what it does, that it
+requires a local vision model, and how to drive the scripts. `references/` has
+the detail it points to — LM Studio setup, the data model, accuracy tuning,
+troubleshooting.
+
+```bash
+./package.sh
+```
+
+Builds `dist/receipt-parser.zip` with `SKILL.md` at the root, excluding the
+virtualenv, git history, databases and your `.env`. It refuses to declare the
+zip ready if the frontmatter is missing a `name` or `description`, if the zip
+is over 50 MB, or if a `.env` or `.db` file would have been included.
 
 ## Configuration
 
@@ -171,6 +208,7 @@ sqlite3 receipts.db "SELECT purchased_on, merchant, total FROM receipts ORDER BY
 .venv/bin/python -m pytest
 ```
 
-92 tests covering amount/date/time parsing, JSON recovery from messy model
+115 tests covering amount/date/time parsing, JSON recovery from messy model
 output, the schema-rejection fallback, and the upload → store → edit → export
-round trip. LM Studio is stubbed out, so the suite runs without it.
+round trip, and the three command-line scripts. LM Studio is stubbed out, so
+the suite runs without it.

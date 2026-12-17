@@ -128,6 +128,15 @@ def store_image(
     return int(cur.lastrowid)
 
 
+def find_receipt_by_sha256(conn: sqlite3.Connection, sha256: str) -> sqlite3.Row | None:
+    """Find a receipt already captured from this exact photo, if there is one."""
+    return conn.execute(
+        """SELECT r.* FROM receipts r JOIN images i ON i.id = r.image_id
+           WHERE i.sha256 = ? ORDER BY r.id LIMIT 1""",
+        (sha256,),
+    ).fetchone()
+
+
 def create_receipt(
     conn: sqlite3.Connection,
     *,

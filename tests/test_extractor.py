@@ -57,6 +57,28 @@ def test_prompt_and_image_share_one_user_turn(monkeypatch):
     assert captured["temperature"] == 0
 
 
+def test_a_connection_failure_is_not_retried_as_a_schema_problem(monkeypatch):
+    """If LM Studio is not there, a second request in a different shape is waste -
+    and logging it as 'structured output rejected' hides the real cause."""
+    attempts = []
+
+    def fake_post(*args, **kwargs):
+        attempts.append(kwargs.get("json"))
+        raise httpx.ConnectError("connection refused")
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    with pytest.raises(extractor.ModelUnreachable):
+        extractor.extract(
+            image_data_url="x",
+            base_url="http://127.0.0.1:1234/v1",
+            api_key="k",
+            model="m",
+            timeout=5,
+            use_schema=True,
+        )
+    assert len(attempts) == 1
+
+
 def test_connection_refused_gives_an_actionable_message(monkeypatch):
     def fake_post(*args, **kwargs):
         raise httpx.ConnectError("connection refused")
