@@ -22,7 +22,8 @@ OUT = ROOT / "dist" / "receipt-parser.zip"
 LIMIT_MB = 50
 
 # Never ship: local state, secrets, build leftovers, the packaging script itself.
-EXCLUDED_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "dist", ".idea", ".vscode"}
+EXCLUDED_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "dist", ".idea", ".vscode",
+                 "logo"}  # the logo goes in the listing form, not in the skill
 EXCLUDED_NAMES = {".env", ".DS_Store", "package.sh"}
 EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".db", ".db-wal", ".db-shm", ".db-journal", ".zip"}
 
